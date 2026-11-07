@@ -1670,6 +1670,27 @@
     });
   </script>
 
+  <script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest('a');
+  if (!a) return;
+  var href = a.href || '';
+  var data = { link_url: href, page_path: location.pathname, transport_type: 'beacon' };
+  if (href.indexOf('wa.me') > -1 || href.indexOf('api.whatsapp.com') > -1) {
+    gtag('event', 'click_whatsapp', data);
+  } else if (href.indexOf('tel:') === 0) {
+    gtag('event', 'click_telefono', data);
+  } else if (href.indexOf('mailto:') === 0) {
+    gtag('event', 'click_email', data);
+  }
+});
+document.querySelectorAll('form').forEach(function (f) {
+  f.addEventListener('submit', function () {
+    gtag('event', 'envio_formulario', { page_path: location.pathname, transport_type: 'beacon' });
+  });
+});
+</script>
+
 </body>
 
 </html>
